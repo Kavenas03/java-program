@@ -1,0 +1,24 @@
+    public void deleteAtPosition(int position) {
+        if (head == null || position < 1) {
+            System.out.println("Invalid operation!");
+            return;
+        }
+        if (position == 1) {
+            deleteFromBeginning();
+            return;
+        }
+
+
+        Node temp = head;
+        for (int i = 1; i < position - 1 && temp != null; i++) {
+            temp = temp.next;
+        }
+
+
+        if (temp == null || temp.next == null) {
+            System.out.println("Position out of range!");
+        } else {
+            System.out.println(temp.next.data + " deleted from position " + position);
+            temp.next = temp.next.next;
+        }
+    }

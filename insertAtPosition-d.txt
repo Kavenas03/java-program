@@ -1,0 +1,30 @@
+ public void insertAtPosition(int data, int position) {
+        if (position < 1) {
+            System.out.println("Invalid position!");
+            return;
+        }
+        if (position == 1) {
+            insertAtBeginning(data);
+            return;
+        }
+
+
+        Node newNode = new Node(data);
+        Node temp = head;
+        for (int i = 1; i < position - 1 && temp != null; i++) {
+            temp = temp.next;
+        }
+
+
+        if (temp == null) {
+            System.out.println("Position out of range!");
+        } else if (temp == tail) {
+            insertAtEnd(data);
+        } else {
+            newNode.next = temp.next;
+            newNode.prev = temp;
+            temp.next.prev = newNode;
+            temp.next = newNode;
+            System.out.println(data + " inserted at position " + position);
+        }
+    }

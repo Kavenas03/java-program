@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+class StudentMarks {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n, i, j, key;
+
+        System.out.print("Enter number of students: ");
+        n = sc.nextInt();
+
+        int marks[] = new int[n];
+
+        System.out.println("Enter student marks:");
+        for (i = 0; i < n; i++) {
+            marks[i] = sc.nextInt();
+        }
+
+        // Insertion Sort in Ascending Order
+        for (i = 1; i < n; i++) {
+            key = marks[i];
+            j = i - 1;
+
+            while (j >= 0 && marks[j] > key) {
+                marks[j + 1] = marks[j];
+                j--;
+            }
+
+            marks[j + 1] = key;
+        }
+
+        System.out.println("\nSorted Marks:");
+        for (i = 0; i < n; i++) {
+            System.out.print(marks[i] + " ");
+        }
+
+        // Display First 3 Highest Marks
+        System.out.println("\n\nFirst 3 Highest Marks:");
+
+        for (i = n - 1; i >= n - 3 && i >= 0; i--) {
+            System.out.println(marks[i]);
+        }
+
+        sc.close();
+    }
+}

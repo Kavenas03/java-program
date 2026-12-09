@@ -1,0 +1,19 @@
+ public void deleteFromEnd() {
+        if (head == null) {
+            System.out.println("List is empty!");
+            return;
+        }
+        if (head.next == null) {
+            System.out.println(head.data + " deleted from end.");
+            head = null;
+            return;
+        }
+
+
+        Node temp = head;
+        while (temp.next.next != null) {
+            temp = temp.next;
+        }
+        System.out.println(temp.next.data + " deleted from end.");
+        temp.next = null;
+    }

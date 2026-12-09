@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+class LinearSearch {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n, target, i;
+
+        System.out.print("Enter array size: ");
+        n = sc.nextInt();
+
+        int a[] = new int[n];
+
+        System.out.println("Enter array elements:");
+        for (i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter target value: ");
+        target = sc.nextInt();
+
+        for (i = 0; i < n; i++) {
+            if (a[i] == target) {
+                System.out.println("Target Found");
+                break;
+            }
+        }
+
+        if (i == n) {
+            System.out.println("Target Not Found");
+        }
+
+        sc.close();
+    }
+}

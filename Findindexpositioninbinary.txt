@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+class BinarySearch {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int a[] = {5, 10, 15, 20, 25, 30, 35};
+
+        System.out.print("Enter element to search: ");
+        int key = sc.nextInt();
+
+        int low = 0;
+        int high = a.length - 1;
+        int mid;
+        int found = -1;
+
+        while (low <= high) {
+
+            mid = (low + high) / 2;
+
+            if (a[mid] == key) {
+                found = mid;
+                break;
+            }
+            else if (key > a[mid]) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+
+        if (found != -1) {
+            System.out.println("Element found");
+            System.out.println("Index: " + found);
+            System.out.println("Position: " + (found + 1));
+        }
+        else {
+            System.out.println("Element not found");
+        }
+
+        sc.close();
+    }
+}

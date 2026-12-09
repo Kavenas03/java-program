@@ -1,0 +1,54 @@
+import java.util.Scanner;
+
+class StudentMarks {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n, temp;
+
+        System.out.print("Enter number of students: ");
+        n = sc.nextInt();
+
+        int marks[] = new int[n];
+
+        System.out.println("Enter student marks:");
+
+        for (int i = 0; i < n; i++) {
+            marks[i] = sc.nextInt();
+        }
+
+        // Selection Sort
+        for (int i = 0; i < n - 1; i++) {
+
+            int min = i;
+
+            for (int j = i + 1; j < n; j++) {
+                if (marks[j] < marks[min]) {
+                    min = j;
+                }
+            }
+
+            temp = marks[i];
+            marks[i] = marks[min];
+            marks[min] = temp;
+        }
+
+        System.out.println("Sorted student marks:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(marks[i] + " ");
+        }
+
+        System.out.println();
+
+        // Display smallest three marks
+        System.out.println("Smallest three marks:");
+
+        for (int i = 0; i < 3 && i < n; i++) {
+            System.out.println(marks[i]);
+        }
+
+        sc.close();
+    }
+}

@@ -1,0 +1,14 @@
+ public void deleteFromBeginning() {
+        if (head == null) {
+            System.out.println("List is empty!");
+            return;
+        }
+        System.out.println(head.data + " deleted from beginning.");
+        if (head == tail) {
+            head = tail = null;
+        } else {
+            head = head.next;
+            head.prev = null;
+        }
+    }
+
